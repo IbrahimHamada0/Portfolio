@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إبراهيم أحمد حمادة | Portfolio</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23818cf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='14' x='2' y='7' rx='2' ry='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E" type="image/svg+xml">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #09090b;
+            color: #f8fafc;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-glass:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-modern {
+            background: linear-gradient(to right, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .gallery-img {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            cursor: pointer;
+        }
+        .gallery-img:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+            z-index: 10;
+        }
+
+        /* Smooth expand/collapse for case study */
+        .case-study-content {
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .case-study-content.expanded {
+            max-height: 10000px; /* arbitrary large value */
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-indigo-500/30">
+
+    <!-- Background blobs -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-blue-600/10 blur-[120px] mix-blend-screen"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-indigo-600/10 blur-[120px] mix-blend-screen"></div>
+        <div class="absolute top-[40%] left-[40%] w-[400px] h-[400px] rounded-full bg-purple-600/5 blur-[100px] mix-blend-screen"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5 shadow-lg rounded-none">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 font-extrabold text-2xl tracking-wider text-gradient-modern pb-1">
+                    إبراهيم حمادة
+                </div>
+                <div class="hidden md:block">
+                    <div class="flex items-baseline space-x-4 space-x-reverse">
+                        <a href="#about" class="text-slate-400 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">عني</a>
+                        <a href="#experience" class="text-slate-400 hover:text-indigo-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">الخبرات</a>
+                        <a href="#projects" class="text-slate-400 hover:text-pink-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">المشاريع</a>
+                        <a href="#skills" class="text-slate-400 hover:text-purple-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">المهارات</a>
+                        <a href="#education" class="text-slate-400 hover:text-slate-200 px-3 py-2 rounded-md text-sm font-medium transition-colors">التعليم</a>
+                        <a href="#contact" class="text-slate-400 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">تواصل معي</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col items-center justify-center min-h-[90vh] text-center">
+        <div id="hero-content" class="transition-all duration-1000 transform translate-y-10 opacity-0">
+            
+            <!-- Profile Image in Hero -->
+            <div class="relative w-36 h-36 md:w-48 md:h-48 mx-auto mb-8 rounded-full p-1.5 bg-gradient-to-tr from-blue-500 via-indigo-500 to-purple-500 shadow-[0_0_40px_rgba(99,102,241,0.3)] group">
+                <img src="https://i.postimg.cc/PJQ5S8p4/freepik-wider-framing-medium-shot-chestup-compositionextra-55280.png" alt="إبراهيم أحمد حمادة" class="w-full h-full object-cover rounded-full border-4 border-[#09090b] transition-transform duration-500 group-hover:scale-105">
+            </div>
+
+            <div class="inline-block p-px rounded-full bg-gradient-to-r from-blue-500/50 via-indigo-500/50 to-purple-500/50 mb-8">
+                <div class="bg-[#09090b] rounded-full px-6 py-2 flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse shadow-[0_0_8px_rgba(96,165,250,0.8)]"></span>
+                    <span class="text-slate-300 text-sm font-medium tracking-wide">متاح للعمل الحر والدوام الكامل</span>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 text-white tracking-tight">
+                <span class="text-gradient-modern leading-normal mt-2 inline-block pb-4">إبراهيم أحمد حمادة</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-400 mb-10 max-w-3xl mx-auto leading-relaxed font-light" dir="ltr">
+                Marketing Director | <span class="text-indigo-400 font-semibold">Marketing Manager</span> | Marketing & Multimedia Specialist
+            </p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#projects" class="group px-8 py-4 rounded-full glass-card hover-glass text-white font-medium transition-all flex items-center gap-3 border border-white/10 hover:bg-white/5">
+                    <i data-lucide="layout-dashboard" class="w-[22px] h-[22px] text-indigo-400 group-hover:scale-110 transition-transform"></i>
+                    <span>دراسات الحالة والمشاريع</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card hover-glass rounded-3xl p-8 md:p-14 relative overflow-hidden group">
+            <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl group-hover:bg-blue-500/10 transition-colors duration-700"></div>
+            
+            <div class="flex flex-col md:flex-row gap-14 items-center">
+                <div class="w-full md:w-1/3 flex justify-center">
+                    <div class="relative w-64 h-64 rounded-full bg-gradient-to-tr from-slate-800 to-slate-600 p-1 shadow-2xl transition-shadow duration-500 group-hover:shadow-[0_0_40px_rgba(99,102,241,0.15)]">
+                        <div class="w-full h-full rounded-full bg-[#09090b] flex items-center justify-center overflow-hidden border-4 border-[#09090b]">
+                            <img src="https://i.postimg.cc/PJQ5S8p4/freepik-wider-framing-medium-shot-chestup-compositionextra-55280.png" alt="إبراهيم أحمد حمادة" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-2/3 relative z-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 flex items-center gap-4 text-white">
+                        <span class="p-3 rounded-2xl bg-white/5 border border-white/10 text-slate-300">
+                            <i data-lucide="user" class="w-6 h-6"></i>
+                        </span>
+                        الهدف الوظيفي ونبذة عني
+                    </h2>
+                    
+                    <div class="text-slate-400 text-lg leading-relaxed mb-8 font-light space-y-4 text-justify">
+                        <p>
+                            أنا <strong class="text-white font-medium">Marketing Director & Creative Marketing Strategist</strong> متخصص في تطوير الاستراتيجيات التسويقية المتكاملة وقيادة الحملات الرقمية والإبداعية. أمتلك خبرة عملية في مجالات متعددة تشمل التسويق الرقمي، إدارة العلامات التجارية، صناعة المحتوى، والإخراج الإبداعي للحملات التسويقية.
+                        </p>
+                        <p>
+                            خلال مسيرتي المهنية عملت مع شركات ومؤسسات متنوعة، حيث قمت بقيادة وتنفيذ استراتيجيات تسويق شاملة تبدأ من تحليل السوق وتحديد الجمهور المستهدف، مرورًا ببناء الهوية البصرية للعلامة التجارية، وصولاً إلى إدارة الحملات التسويقية الرقمية وتحقيق نمو فعلي للعلامات التجارية.
+                        </p>
+                        <p>
+                            أمتلك خبرة قوية في إدارة فرق التسويق والإبداع، والإشراف على إنتاج المحتوى، وكتابة السكريبتات، وتطوير الحملات الإعلانية، بالإضافة إلى إدارة منصات التواصل الاجتماعي وتنفيذ استراتيجيات تسويق رقمي قائمة على البيانات والنتائج.
+                        </p>
+                        <p>
+                            كما أعمل على دمج الإبداع مع التحليل الاستراتيجي لتقديم حلول تسويقية مبتكرة تساعد الشركات على تعزيز حضورها في السوق، بناء هوية قوية، وتحقيق نمو مستدام.
+                        </p>
+                        <p>
+                            أسعى دائمًا إلى تطوير مهاراتي ومواكبة أحدث الاتجاهات في عالم التسويق الرقمي والإبداعي، والعمل مع المؤسسات الطموحة التي تسعى إلى التوسع وبناء تأثير قوي في السوق.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="glass-card p-5 rounded-2xl flex items-start gap-4 hover:bg-white/5 transition-colors border-none bg-white/[0.02]">
+                            <i data-lucide="megaphone" class="w-6 h-6 text-indigo-400 mt-1 shrink-0"></i>
+                            <div>
+                                <h3 class="font-semibold text-white text-lg mb-1">إدارة التسويق</h3>
+                                <p class="text-sm text-slate-500 leading-relaxed">وضع الاستراتيجيات التسويقية، تحليل السوق والمنافسين، إدارة الحملات الإعلانية، قيادة فرق التسويق، وتحقيق نمو العلامة التجارية.</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-5 rounded-2xl flex items-start gap-4 hover:bg-white/5 transition-colors border-none bg-white/[0.02]">
+                            <i data-lucide="pen-tool" class="w-6 h-6 text-blue-400 mt-1 shrink-0"></i>
+                            <div>
+                                <h3 class="font-semibold text-white text-lg mb-1">التصميم والهوية</h3>
+                                <p class="text-sm text-slate-500 leading-relaxed">تطوير الهوية البصرية للعلامات التجارية، الإشراف الإبداعي على المحتوى والتصميمات، بناء الرسائل التسويقية، وضمان اتساق الهوية عبر جميع المنصات.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-indigo-400 font-medium tracking-wider uppercase text-sm mb-2 block">رحلتي المهنية</span>
+            <h2 class="text-3xl md:text-4xl font-bold flex items-center justify-center gap-3 text-white mb-4">
+                <i data-lucide="briefcase" class="w-8 h-8 text-slate-400"></i>
+                الخبرة العملية
+            </h2>
+            <p class="text-slate-400 max-w-2xl mx-auto font-light tracking-wide text-lg" dir="ltr">Professional Career Journey</p>
+        </div>
+        
+        <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-px before:bg-gradient-to-b before:from-indigo-500/50 before:via-purple-500/50 before:to-transparent">
+            
+            <!-- 2026 - Tajadud -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2026</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <img src="https://i.postimg.cc/Zn5VLVZT/533585853-122146540760800997-6445978506750401862-n.jpg" alt="Tajadud" class="h-14 w-14 rounded-xl object-cover border border-white/10 bg-white/5 shrink-0 shadow-lg">
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Marketing Manager</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-indigo-300 text-xs font-medium w-fit border border-white/10" dir="ltr">Tajadud • Full Time – On Site</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 font-light">أعمل حالياً كـ Marketing Manager حيث أقود:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-indigo-500 relative z-10 font-light">
+                        <li>الاستراتيجية التسويقية الكاملة.</li>
+                        <li>إدارة الحملات الرقمية.</li>
+                        <li>تطوير العلامة التجارية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2026 - Glowthica -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active mt-12">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2026</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <img src="https://i.postimg.cc/7hZWRfmR/unnamed.jpg" alt="Glowthica" class="h-14 w-14 rounded-xl object-cover border border-white/10 bg-white/5 shrink-0 shadow-lg">
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Creative Director</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-purple-300 text-xs font-medium w-fit border border-white/10" dir="ltr">Glowthica</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 font-light">عملت كـ Creative Director حيث كنت مسؤولاً عن قيادة وتطوير الاتجاه الإبداعي للمشاريع، وتشمل مهامي:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-purple-500 relative z-10 font-light">
+                        <li>تطوير الهوية البصرية والإبداعية للمشاريع والمنتجات.</li>
+                        <li>وضع الـ Creative Direction للحملات التسويقية.</li>
+                        <li>كتابة وتطوير المحتوى التسويقي والإبداعي.</li>
+                        <li>تحديد الاتجاه البصري للتصوير والفيديو.</li>
+                        <li>الإشراف على تنفيذ التصميمات والمحتوى الرقمي.</li>
+                        <li>ضمان توافق جميع المواد التسويقية مع هوية العلامة التجارية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2025 - Alharam Alaly -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active mt-12">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-blue-500 text-white shadow-[0_0_15px_rgba(59,130,246,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2025</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <img src="https://i.postimg.cc/rsT8RCyJ/8.png" alt="Alharam Alaly" class="h-14 w-14 rounded-xl object-contain p-1 border border-white/10 bg-white/5 shrink-0 shadow-lg">
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Marketing Director</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-blue-300 text-xs font-medium w-fit border border-white/10" dir="ltr">Alharam Alaly • Part Time – Remote</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 font-light">مسؤول عن:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-blue-500 relative z-10 font-light">
+                        <li>إدارة وتطوير الاستراتيجيات التسويقية.</li>
+                        <li>الإشراف على الحملات التسويقية.</li>
+                        <li>تطوير الهوية التسويقية للعلامة التجارية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2025 - Richline -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active mt-12">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-pink-500 text-white shadow-[0_0_15px_rgba(236,72,153,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2025</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <img src="https://i.postimg.cc/Cxxx4NGK/ww.png" alt="Richline" class="h-14 w-14 rounded-xl object-contain p-1 border border-white/10 bg-white/5 shrink-0 shadow-lg">
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Graphic Designer & UI/UX Designer</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-pink-300 text-xs font-medium w-fit border border-white/10" dir="ltr">Richline • Part Time – Remote</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 font-light">عملت على:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-pink-500 relative z-10 font-light">
+                        <li>تصميم واجهات وتجربة المستخدم (UI/UX).</li>
+                        <li>تصميم الهوية البصرية.</li>
+                        <li>تصميم المواد التسويقية الرقمية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2025 - Election Campaign -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active mt-12">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-slate-500 text-white shadow-[0_0_15px_rgba(100,116,139,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2025</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-slate-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <img src="https://i.postimg.cc/G3vt393X/616220536-122118143307069268-677.png" alt="Election Campaign" class="h-14 w-14 rounded-xl object-contain p-1 border border-white/10 bg-white/5 shrink-0 shadow-lg">
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Marketing Campaign Manager</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-medium w-fit border border-white/10" dir="ltr">Election Campaign – MP Nabil Abu Warda</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 font-light">كنت مسؤولاً عن إدارة التسويق للحملة الانتخابية للنائب نبيل أبو وردة، حيث شملت مهامي:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-slate-500 relative z-10 font-light">
+                        <li>وضع الاستراتيجية التسويقية للحملة الانتخابية.</li>
+                        <li>إدارة المحتوى والإعلام الرقمي للحملة.</li>
+                        <li>تطوير الهوية البصرية والرسائل الإعلامية للحملة.</li>
+                        <li>الإشراف على تصميم المواد الدعائية والإعلانية.</li>
+                        <li>إدارة الحملات الإعلانية والتواصل مع الجمهور.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2025 - Simple Design -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active mt-12">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2025</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <img src="https://i.postimg.cc/d0X33yTS/9.png" alt="Simple Design" class="h-14 w-14 rounded-xl object-contain p-1 border border-white/10 bg-white/5 shrink-0 shadow-lg">
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Digital Marketing Specialist</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-indigo-300 text-xs font-medium w-fit border border-white/10" dir="ltr">Simple Design • Part Time – Remote</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 font-light">عملت كـ Digital Marketing Specialist حيث كنت مسؤولاً عن:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-indigo-500 relative z-10 font-light">
+                        <li>إدارة الحملات الإعلانية.</li>
+                        <li>تطوير الاستراتيجيات التسويقية الرقمية.</li>
+                        <li>تحسين الأداء التسويقي للعلامة التجارية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2024 - Gemstone Brand -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active mt-12">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2024</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <img src="https://i.postimg.cc/zGzVc5rD/312621400-119179877625543-8491761102672537259-n.jpg" alt="Gemstone Brand" class="h-14 w-14 rounded-xl object-contain p-1 border border-white/10 bg-white/5 shrink-0 shadow-lg">
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Co-Founder & Marketing Lead</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-purple-300 text-xs font-medium w-fit border border-white/10" dir="ltr">Gemstone Brand</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 font-light">شاركت في تأسيس علامة Gemstone وكنت مسؤولاً عن:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-purple-500 relative z-10 font-light">
+                        <li>إدارة التسويق الرقمي.</li>
+                        <li>تطوير الهوية التجارية للعلامة.</li>
+                        <li>بناء استراتيجية الظهور في السوق.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2024 - Seen -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active mt-12">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-blue-500 text-white shadow-[0_0_15px_rgba(59,130,246,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2024</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <img src="https://i.postimg.cc/T2bLyC08/6.png" alt="Seen" class="h-14 w-14 rounded-xl object-contain p-1 border border-white/10 bg-white/5 shrink-0 shadow-lg">
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Marketing Director</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-blue-300 text-xs font-medium w-fit border border-white/10" dir="ltr">Seen • Full Time – On Site</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 font-light">توليت منصب Marketing Director حيث أشرفت على:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-blue-500 relative z-10 font-light">
+                        <li>إدارة فريق التسويق.</li>
+                        <li>وضع الاستراتيجيات التسويقية.</li>
+                        <li>إدارة الحملات الإعلانية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2023 - Skill Academy -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active mt-12">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-pink-500 text-white shadow-[0_0_15px_rgba(236,72,153,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2023</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <img src="https://i.postimg.cc/R0b6tY2C/8.jpg" alt="Skill Academy" class="h-14 w-14 rounded-xl object-contain p-1 border border-white/10 bg-white/5 shrink-0 shadow-lg">
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Marketing Manager & Co-Founder</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-pink-300 text-xs font-medium w-fit border border-white/10" dir="ltr">Skill Academy • Part Time – Remote</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 font-light">شاركت في تأسيس Skill Academy وتوليت منصب Marketing Manager، حيث عملت على:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-pink-500 relative z-10 font-light">
+                        <li>بناء الهوية التسويقية للأكاديمية.</li>
+                        <li>إدارة الحملات الرقمية.</li>
+                        <li>تطوير استراتيجية النمو.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2023 - NTF -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active mt-12">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-slate-500 text-white shadow-[0_0_15px_rgba(100,116,139,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2023</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-slate-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <img src="https://i.postimg.cc/8kfWR1pP/5.png" alt="NTF" class="h-14 w-14 rounded-xl object-contain p-1 border border-white/10 bg-white/5 shrink-0 shadow-lg">
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Marketing Manager</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-medium w-fit border border-white/10" dir="ltr">NTF – المؤسسة الوطنية للتدريب • Part Time – Remote</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 font-light">توليت إدارة التسويق بالمؤسسة، حيث كنت مسؤولاً عن:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-slate-500 relative z-10 font-light">
+                        <li>إدارة الحملات التسويقية.</li>
+                        <li>بناء الاستراتيجية التسويقية.</li>
+                        <li>تطوير الهوية الرقمية للمؤسسة.</li>
+                        <li>الإشراف على إنشاء الموقع التعريفي للشركة.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2023 - Maggie Media -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active mt-12">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2023</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <img src="https://i.postimg.cc/Xv2F8qBX/for-45-clint.png" alt="Maggie Media" class="h-14 w-14 rounded-xl object-contain p-1 border border-white/10 bg-white/5 shrink-0 shadow-lg">
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Graphic Designer & Video Editor</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-indigo-300 text-xs font-medium w-fit border border-white/10" dir="ltr">Maggie Media Marketing Agency • Full Time</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 font-light">انضممت إلى وكالة Maggie Media Marketing Agency حيث عملت على:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-indigo-500 relative z-10 mb-4 font-light">
+                        <li>تصميم محتوى السوشيال ميديا.</li>
+                        <li>تصميم الحملات الإعلانية (Marketing Campaigns).</li>
+                        <li>مونتاج الفيديوهات التسويقية.</li>
+                    </ul>
+                    <div class="relative z-10 inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 px-4 py-2 rounded-lg">
+                        <i data-lucide="users" class="w-4 h-4 text-indigo-400"></i>
+                        <span class="text-indigo-200 text-sm font-medium">وساهمت في تنفيذ أعمال تسويقية لأكثر من <strong class="text-white">+45 عميل</strong> في مجالات مختلفة.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2022 - Freelance -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active mt-12">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[#09090b] bg-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.3)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-110">
+                    <span class="text-xs font-bold" dir="ltr">2022</span>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-card hover-glass p-8 rounded-2xl transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-4 mb-5 relative z-10">
+                        <div class="h-14 w-14 rounded-xl border border-white/10 bg-white/5 shrink-0 flex items-center justify-center text-purple-400 shadow-lg">
+                            <i data-lucide="briefcase" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <h3 class="font-bold text-xl text-white mb-1.5 leading-tight" dir="ltr">Freelance Graphic Designer</h3>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-purple-300 text-xs font-medium w-fit border border-white/10">مستقل</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3 leading-relaxed font-light">بدأت مسيرتي المهنية كـ Freelance Graphic Designer حيث عملت على تصميم الهويات البصرية والمواد التسويقية لعدة مشاريع وعملاء، من بينهم (تنافس، أضواء الإنارة، Nonna Clinic، MIT، و +5 عملاء آخرين).</p>
+                    <p class="text-slate-300 text-sm mb-2 font-medium">وخلال هذه المرحلة اكتسبت خبرة قوية في:</p>
+                    <ul class="text-slate-400 text-sm space-y-2 list-disc list-inside marker:text-purple-500 relative z-10 font-light">
+                        <li>تصميم اللوجوهات والهويات البصرية.</li>
+                        <li>تصميم محتوى السوشيال ميديا.</li>
+                        <li>بناء الهوية التسويقية للعلامات التجارية.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Projects & Case Studies Section -->
+    <section id="projects" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-pink-400 font-medium tracking-wider uppercase text-sm mb-2 block">أبرز الأعمال</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold flex items-center justify-center gap-4 text-white">
+                <i data-lucide="layers" class="w-10 h-10 text-slate-400"></i>
+                دراسات الحالة والمشاريع
+            </h2>
+            <p class="text-slate-400 mt-4 max-w-2xl mx-auto">نظرة متعمقة على أبرز المشاريع التي قمت بإدارتها، من التخطيط الاستراتيجي إلى التنفيذ وتحقيق النتائج.</p>
+        </div>
+
+        <!-- Case Study 1: Tajadud -->
+        <div class="glass-card rounded-3xl p-6 md:p-10 mb-20 relative overflow-hidden border-t-4 border-t-indigo-500">
+            <div class="absolute -top-32 -right-32 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] -z-10"></div>
+            
+            <!-- Text Content Full Width -->
+            <div class="space-y-6">
+                <div class="flex items-start justify-between flex-wrap gap-4">
+                    <div>
+                        <h3 class="text-3xl font-bold text-white mb-2">شركة تجدد – Tajadud</h3>
+                        <p class="text-indigo-400 font-medium text-lg">دراسة حالة استراتيجية التسويق</p>
+                    </div>
+                    <span class="px-4 py-2 bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 rounded-lg text-sm font-semibold flex items-center gap-2">
+                        <i data-lucide="user-check" class="w-4 h-4"></i> مدير التسويق / استراتيجي
+                    </span>
+                </div>
+
+                <p class="text-slate-300 leading-relaxed font-light text-base bg-white/5 p-4 rounded-xl border border-white/5">
+                    <strong class="text-white">الهدف الاستراتيجي:</strong> تحويل الشركة من مجرد شركة تطوير برمجيات إلى شريك للتحول الرقمي ونمو الأعمال. كنت مسؤولاً عن وضع التوجه التسويقي، إعادة هيكلة الخدمات، وتطوير محتوى الموقع، بالإضافة لإطلاق قسم التسويق الرقمي واستهداف السوق الخليجي.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
+                    <!-- Challenges & Strategy -->
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="target" class="w-5 h-5 text-red-400"></i> التحديات والاستراتيجية
+                        </h4>
+                        <ul class="space-y-3 text-slate-400 text-sm font-light">
+                            <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-slate-500 mt-1.5 shrink-0"></div> <strong>التموضع:</strong> إعادة تموضع العلامة لتصبح شريكاً للتحول الرقمي المتكامل.</li>
+                            <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-slate-500 mt-1.5 shrink-0"></div> <strong>هيكلة الخدمات:</strong> دمج البرمجيات مع التسويق الرقمي (SEO, Ads, Social Media).</li>
+                            <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-slate-500 mt-1.5 shrink-0"></div> <strong>الموقع الإلكتروني:</strong> تحويله من موقع تعريفي إلى أداة لتوليد العملاء (Lead Gen).</li>
+                            <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-slate-500 mt-1.5 shrink-0"></div> <strong>التوسع:</strong> دخول السوق الخليجي باستهداف قطاعات (العقارات، المقاولات، الرعاية الصحية).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i> النتائج المحققة
+                        </h4>
+                        <div class="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-xl">
+                            <div class="text-3xl font-bold text-emerald-400 mb-1">+300</div>
+                            <div class="text-sm text-slate-300">عميل محتمل (B2B Lead) تم توليدهم عبر القنوات الرقمية والموقع.</div>
+                        </div>
+                        <ul class="space-y-3 text-slate-400 text-sm font-light mt-2">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> إطلاق قسم التسويق الرقمي بنجاح.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> بناء هيكل واضح للخدمات وتطوير محتوى الموقع بالكامل.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> تعزيز التموضع كشريك للتحول الرقمي.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Read Full Case Study Button (Tajadud) -->
+                <div class="mt-8 text-center md:text-right">
+                    <button id="toggle-tajadud-study" class="group px-6 py-3 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-bold hover:bg-indigo-500 hover:text-white transition-all shadow-lg flex items-center gap-3 w-full md:w-auto justify-center">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                        <span>اقرأ دراسة الحالة بالتفصيل</span>
+                        <i data-lucide="chevron-down" id="tajadud-chevron" class="w-4 h-4 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <!-- Hidden Case Study Details (Tajadud) -->
+                <div id="tajadud-study-content" class="case-study-content mt-6 bg-[#050505] p-6 md:p-10 rounded-2xl border border-white/5 text-slate-300 font-light">
+                    
+                    <div class="mb-8 border-b border-white/10 pb-6 flex flex-wrap gap-6 justify-between items-center">
+                        <h3 class="text-2xl font-bold text-white">استراتيجية التسويق: شركة تجدد – Tajadud</h3>
+                        <div class="flex gap-4">
+                            <span class="px-3 py-1 bg-white/5 rounded text-sm text-indigo-300"><strong class="text-white">الدور:</strong> مدير التسويق / استراتيجي</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Intro & Role -->
+                        <div>
+                            <h4 class="text-xl font-bold text-indigo-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-sm font-black">1</span> الدور الوظيفي والمسؤوليات</h4>
+                            <p class="leading-relaxed">كنت مسؤولاً عن وضع التوجه التسويقي للشركة، وإعادة هيكلة الخدمات، وتطوير محتوى ورسائل الموقع الإلكتروني، بالإضافة إلى إطلاق قسم التسويق الرقمي إلى جانب خدمات تطوير البرمجيات التي تقدمها الشركة.</p>
+                            <p class="mt-3 text-white font-semibold">وشملت مسؤولياتي:</p>
+                            <ul class="list-disc list-inside space-y-2 mt-2 marker:text-indigo-500 pr-4">
+                                <li>تحديد الاتجاه الاستراتيجي للتسويق.</li>
+                                <li>بناء وتطوير هوية وتموضع الشركة في السوق.</li>
+                                <li>كتابة وإدارة محتوى الموقع الإلكتروني بالكامل.</li>
+                                <li>هيكلة الخدمات التي تقدمها الشركة والمساهمة في إطلاق قسم التسويق الرقمي.</li>
+                                <li>وضع توجه الشركة نحو السوق الخليجي.</li>
+                                <li>بناء الأساس لنظام توليد العملاء المحتملين (Lead Generation).</li>
+                            </ul>
+                        </div>
+
+                        <!-- Overview -->
+                        <div>
+                            <h4 class="text-xl font-bold text-indigo-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-sm font-black">2</span> نبذة عن الشركة</h4>
+                            <p class="leading-relaxed">شركة Tajadud هي شركة تقدم حلولاً رقمية متكاملة تشمل تطوير البرمجيات والخدمات التقنية للشركات.</p>
+                            <p class="leading-relaxed mt-2">عند بدء العمل، كانت الشركة تركز بشكل أساسي على خدمات تطوير البرمجيات (الأنظمة المخصصة، المواقع الإلكترونية، التطبيقات). لكن كان هناك فرصة كبيرة لتوسيع نطاق العمل عبر الجمع بين التقنية والتسويق الرقمي لتقديم حلول متكاملة.</p>
+                            <div class="mt-3 p-4 border-r-4 border-indigo-500 bg-indigo-500/5 rounded-l-xl">
+                                <p class="text-indigo-200"><strong>الهدف الاستراتيجي:</strong> تحويل الشركة من مجرد شركة تطوير برمجيات إلى شريك للتحول الرقمي ونمو الأعمال.</p>
+                            </div>
+                        </div>
+
+                        <!-- Challenges -->
+                        <div>
+                            <h4 class="text-xl font-bold text-indigo-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-sm font-black">3</span> التحديات الرئيسية</h4>
+                            <p class="leading-relaxed mb-4">خلال تحليل الوضع التسويقي في البداية، ظهرت عدة تحديات أساسية:</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-white/5 p-4 rounded-xl">
+                                    <strong class="text-white block mb-2 text-lg">1. عدم وجود تموضع واضح</strong>
+                                    <p class="text-sm">لم يكن للشركة تموضع يميزها عن المنافسين. الرسائل التسويقية لم تكن تعكس القيمة الحقيقية أو نوع المشكلات التي تحلها للعملاء.</p>
+                                </div>
+                                <div class="bg-white/5 p-4 rounded-xl">
+                                    <strong class="text-white block mb-2 text-lg">2. محدودية الخدمات المقدمة</strong>
+                                    <p class="text-sm">تقديم تطوير البرمجيات فقط جعل العملاء يضطرون للتعامل مع جهات أخرى للحصول على خدمات التسويق الرقمي وإدارة الحملات.</p>
+                                </div>
+                                <div class="bg-white/5 p-4 rounded-xl">
+                                    <strong class="text-white block mb-2 text-lg">3. ضعف بنية الموقع الإلكتروني</strong>
+                                    <p class="text-sm">الموقع كان كصفحة تعريفية فقط بضعف في وصف الخدمات والرسائل التسويقية، ولم يتم استغلاله كأداة لجذب العملاء.</p>
+                                </div>
+                                <div class="bg-white/5 p-4 rounded-xl">
+                                    <strong class="text-white block mb-2 text-lg">4. استراتيجية السوق الخليجي</strong>
+                                    <p class="text-sm">لم تكن هناك خطة واضحة لدخول السوق الخليجي من حيث القطاعات المستهدفة أو القنوات أو طريقة تقديم الخدمات.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Strategy Elements -->
+                        <div>
+                            <h4 class="text-xl font-bold text-indigo-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-sm font-black">4</span> الاستراتيجية التسويقية</h4>
+                            <p class="leading-relaxed mb-6">تم تطوير استراتيجية شاملة تركز على التموضع، وهيكلة الخدمات، وبناء نظام لجذب العملاء المحتملين.</p>
+                            
+                            <div class="space-y-6">
+                                <div class="border-r-2 border-white/10 pr-4">
+                                    <h5 class="text-white font-bold text-lg mb-2">استراتيجية تموضع العلامة التجارية</h5>
+                                    <p>تم إعادة تعريف الشركة من "شركة تطوير برمجيات فقط" لتصبح <strong>"شريك للتحول الرقمي للشركات"</strong>، تقدم حلولاً متكاملة تشمل التقنية واستراتيجيات نمو الأعمال والتسويق.</p>
+                                </div>
+
+                                <div class="border-r-2 border-white/10 pr-4">
+                                    <h5 class="text-white font-bold text-lg mb-2">إعادة هيكلة الخدمات</h5>
+                                    <p>تم تقسيم الخدمات إلى قسمين لدعم التمركز الجديد:</p>
+                                    <ul class="list-disc list-inside mt-2 text-sm text-slate-400 marker:text-indigo-400">
+                                        <li><strong class="text-slate-300">تطوير البرمجيات:</strong> (أنظمة مخصصة، ERP، مواقع، وتطبيقات).</li>
+                                        <li><strong class="text-slate-300">التسويق الرقمي (قسم جديد):</strong> (استراتيجيات التسويق، الحملات الإعلانية، السوشيال ميديا، و SEO).</li>
+                                    </ul>
+                                </div>
+
+                                <div class="border-r-2 border-white/10 pr-4">
+                                    <h5 class="text-white font-bold text-lg mb-2">استراتيجية الموقع الإلكتروني</h5>
+                                    <p>قمت بقيادة تطوير المحتوى والرسائل وهيكل الصفحات لتحويل الموقع إلى منصة لتوليد العملاء عبر توضيح القيمة وتنظيم الخدمات وتوجيه الزائر لاتخاذ قرار (Call to Action).</p>
+                                </div>
+
+                                <div class="border-r-2 border-white/10 pr-4">
+                                    <h5 class="text-white font-bold text-lg mb-2">دخول السوق الخليجي وتوليد العملاء</h5>
+                                    <p>التركيز على قطاعات (العقارات، المقاولات، الشركات الناشئة، الرعاية الصحية، التجارة الإلكترونية) التي تحتاج لحلول تقنية وتسويقية، مع بناء نظام (Lead Generation) يعتمد على الموقع الإلكتروني والوضوح في عرض الخدمات.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Conclusion & Skills -->
+                        <div class="mt-10 p-6 bg-gradient-to-r from-indigo-500/10 to-blue-500/10 rounded-2xl border border-indigo-500/20">
+                            <h4 class="text-2xl font-bold text-white mb-4">أبرز المساهمات والنتائج</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <h5 class="text-indigo-300 font-semibold mb-2">النتائج:</h5>
+                                    <ul class="space-y-2 text-sm font-medium text-slate-200">
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0"></i> إطلاق قسم التسويق الرقمي بنجاح.</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0"></i> تطوير محتوى الموقع الإلكتروني وهيكلته.</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0"></i> تعزيز التموضع كشريك للتحول الرقمي.</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i> توليد أكثر من 300 عميل محتمل (Lead).</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="text-indigo-300 font-semibold mb-2">المهارات التي يعكسها المشروع:</h5>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-slate-300 border border-white/10">استراتيجيات التسويق</span>
+                                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-slate-300 border border-white/10">تموضع العلامات التجارية</span>
+                                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-slate-300 border border-white/10">دخول الأسواق</span>
+                                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-slate-300 border border-white/10">B2B Marketing</span>
+                                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-slate-300 border border-white/10">استراتيجيات المحتوى</span>
+                                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-slate-300 border border-white/10">Lead Generation</span>
+                                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-slate-300 border border-white/10">التحول الرقمي</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Gallery Section for Tajadud -->
+            <div class="mt-12 pt-8 border-t border-white/10">
+                <h4 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                    <i data-lucide="image" class="w-6 h-6 text-indigo-400"></i>
+                    المعرض البصري - شركة تجدد
+                </h4>
+                
+                <!-- Logo Presentation -->
+                <div class="mb-8">
+                    <img src="https://i.postimg.cc/Zn5VLVZT/533585853-122146540760800997-6445978506750401862-n.jpg" alt="Tajadud Logo" class="w-full max-w-sm mx-auto h-auto rounded-xl border border-white/10 shadow-lg object-cover gallery-img">
+                </div>
+
+                <!-- Social Media Direction -->
+                <h5 class="text-indigo-400 font-semibold mb-4 text-lg">التوجه البصري لمنصات التواصل الاجتماعي</h5>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <img src="https://i.postimg.cc/66MHQJLz/565053748-17875303062425279-7803778798196247415-n.jpg" alt="Tajadud Social 1" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                    <img src="https://i.postimg.cc/NfLd9JpS/568849025-17876076426425279-4190589204182875515-n.jpg" alt="Tajadud Social 2" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                    <img src="https://i.postimg.cc/5NjsY7nG/570289525-17876076444425279-5563329950184920405-n.jpg" alt="Tajadud Social 3" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                    <img src="https://i.postimg.cc/dtD5kH4N/571607549-17876687973425279-3690077610253662462-n.jpg" alt="Tajadud Social 4" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                    <img src="https://i.postimg.cc/L6hxYCNN/571879576-17876580231425279-3436708340009311875-n.jpg" alt="Tajadud Social 5" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                    <img src="https://i.postimg.cc/dtD5kH5P/581810934-17878363740425279-8320417235109382805-n.jpg" alt="Tajadud Social 6" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                    <img src="https://i.postimg.cc/Gh9X87Xn/588456902-17879709249425279-2716072464518993584-n.jpg" alt="Tajadud Social 7" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- Case Study 2: Online Grocery Delivery -->
+        <div class="glass-card rounded-3xl p-6 md:p-10 relative overflow-hidden border-t-4 border-t-orange-500">
+            <div class="absolute -bottom-32 -left-32 w-64 h-64 bg-orange-500/10 rounded-full blur-[80px] -z-10"></div>
+            
+            <!-- Text Content Full Width -->
+            <div class="space-y-6">
+                <div class="flex items-start justify-between flex-wrap gap-4">
+                    <div>
+                        <h3 class="text-3xl font-bold text-white mb-2">تطبيق Online Grocery Delivery</h3>
+                        <p class="text-orange-400 font-medium text-lg">استراتيجية إطلاق وتوسع</p>
+                    </div>
+                    <span class="px-4 py-2 bg-orange-500/10 text-orange-300 border border-orange-500/20 rounded-lg text-sm font-semibold flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i> دمياط الجديدة ورأس البر
+                    </span>
+                </div>
+
+                <p class="text-slate-300 leading-relaxed font-light text-base bg-white/5 p-4 rounded-xl border border-white/5">
+                    <strong class="text-white">الهدف:</strong> إطلاق وتعزيز خدمة توصيل منتجات البقالة عبر الإنترنت في سوق محلي يعتمد على التسوق التقليدي، وبناء الوعي بثقافة الطلب أونلاين. 
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
+                    <!-- Execution Strategy -->
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="zap" class="w-5 h-5 text-yellow-400"></i> خطة التنفيذ
+                        </h4>
+                        <ul class="space-y-3 text-slate-400 text-sm font-light">
+                            <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-slate-500 mt-1.5 shrink-0"></div> <strong>حملة تشويقية (Teaser):</strong> فيديوهات وعد تنازلي قبل الإطلاق.</li>
+                            <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-slate-500 mt-1.5 shrink-0"></div> <strong>دمج (Online & Offline):</strong> تسويق رقمي بـ 100ألف جنيه مع فعاليات ولافتات في الشوارع.</li>
+                            <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-slate-500 mt-1.5 shrink-0"></div> <strong>شراكات ومؤثرين:</strong> التعاون مع تجار محليين معروفين واستخدام (UGC).</li>
+                            <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-slate-500 mt-1.5 shrink-0"></div> <strong>Retention:</strong> التركيز على ولاء العملاء بالكوبونات وتجربة التوصيل الأسرع لتحفيز (Word of Mouth).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="bar-chart-2" class="w-5 h-5 text-blue-400"></i> أرقام وإنجازات (في 3 أشهر)
+                        </h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-blue-500/10 border border-blue-500/20 p-4 rounded-xl text-center">
+                                <div class="text-2xl font-bold text-blue-400 mb-1">3.5M+</div>
+                                <div class="text-xs text-slate-300">جنيه مبيعات</div>
+                            </div>
+                            <div class="bg-orange-500/10 border border-orange-500/20 p-4 rounded-xl text-center">
+                                <div class="text-2xl font-bold text-orange-400 mb-1">5000+</div>
+                                <div class="text-xs text-slate-300">تحميل للتطبيق</div>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-sm font-light mt-3 bg-white/5 p-3 rounded-lg border border-white/5">
+                            إدخال ثقافة الطلب أونلاين لسوق جديد بنجاح، وتحقيق نمو مستدام من خلال جودة الخدمة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Read Full Case Study Button -->
+                <div class="mt-8 text-center md:text-right">
+                    <button id="toggle-grocery-study" class="group px-6 py-3 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/20 font-bold hover:bg-orange-500 hover:text-white transition-all shadow-lg flex items-center gap-3 w-full md:w-auto justify-center">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                        <span>اقرأ دراسة الحالة بالتفصيل</span>
+                        <i data-lucide="chevron-down" id="grocery-chevron" class="w-4 h-4 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <!-- Hidden Case Study Details -->
+                <div id="grocery-study-content" class="case-study-content mt-6 bg-[#050505] p-6 md:p-10 rounded-2xl border border-white/5 text-slate-300 font-light">
+                    
+                    <div class="mb-8 border-b border-white/10 pb-6 flex flex-wrap gap-6 justify-between items-center">
+                        <h3 class="text-2xl font-bold text-white">استراتيجية التسويق لخدمة Online Grocery Delivery</h3>
+                        <div class="flex gap-4">
+                            <span class="px-3 py-1 bg-white/5 rounded text-sm text-orange-300"><strong class="text-white">السوق المستهدف:</strong> دمياط الجديدة – رأس البر – المناطق المجاورة</span>
+                            <span class="px-3 py-1 bg-white/5 rounded text-sm text-blue-300"><strong class="text-white">مدة التنفيذ:</strong> 3 أشهر</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Section 1 -->
+                        <div>
+                            <h4 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-sm font-black">1</span> مقدمة</h4>
+                            <p class="leading-relaxed">تم تطوير هذه الاستراتيجية التسويقية بهدف إطلاق وتعزيز خدمة <strong>Online Grocery Delivery</strong> وهي خدمة توصيل منتجات البقالة والاحتياجات اليومية عبر الإنترنت من خلال تطبيق وموقع إلكتروني، مما يسمح للعملاء بطلب احتياجاتهم بسهولة مع توصيل سريع داخل المنطقة المستهدفة.</p>
+                            <p class="mt-3">ركزت الاستراتيجية على تحقيق عدة أهداف رئيسية، أهمها:</p>
+                            <ul class="list-disc list-inside space-y-2 mt-2 marker:text-orange-500 pr-4">
+                                <li>بناء الوعي بالعلامة التجارية.</li>
+                                <li>تعريف الجمهور بثقافة الطلب عبر الإنترنت.</li>
+                                <li>زيادة تحميلات التطبيق.</li>
+                                <li>تحقيق نمو قوي في المبيعات.</li>
+                                <li>بناء قاعدة عملاء مستمرة تعتمد على جودة الخدمة.</li>
+                            </ul>
+                            <p class="mt-3 font-semibold text-white">وقد تم تنفيذ الخطة خلال فترة 3 أشهر وحققت نتائج قوية تجاوزت المستهدف.</p>
+                        </div>
+
+                        <!-- Section 2 -->
+                        <div>
+                            <h4 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-sm font-black">2</span> الخلفية والسياق</h4>
+                            <p class="leading-relaxed">تم إطلاق خدمة Online Grocery Delivery في سوق محلي يعتمد بشكل كبير على التسوق التقليدي من المتاجر والمولات. توفر الخدمة تجربة تسوق حديثة تشمل:</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                                <div class="bg-white/5 p-4 rounded-xl">
+                                    <strong class="text-white block mb-1">سهولة الوصول</strong>
+                                    يمكن للعملاء طلب المنتجات في أي وقت ومن أي مكان.
+                                </div>
+                                <div class="bg-white/5 p-4 rounded-xl">
+                                    <strong class="text-white block mb-1">توفير الوقت والجهد</strong>
+                                    يمكن شراء جميع الاحتياجات اليومية في طلب واحد.
+                                </div>
+                                <div class="bg-white/5 p-4 rounded-xl">
+                                    <strong class="text-white block mb-1">تنوع المنتجات</strong>
+                                    البقالة، الخضروات والفواكه، والمنتجات المنزلية.
+                                </div>
+                                <div class="bg-white/5 p-4 rounded-xl">
+                                    <strong class="text-white block mb-1">سرعة التوصيل</strong>
+                                    تتميز الخدمة بتوصيل سريع داخل المنطقة المستهدفة.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3 -->
+                        <div>
+                            <h4 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-sm font-black">3</span> التحديات في السوق</h4>
+                            <p class="leading-relaxed">أحد أهم التحديات التي واجهت المشروع كان أن خدمات Online Grocery Delivery لم تكن منتشرة في دمياط الجديدة والمناطق الساحلية. حيث كان معظم السكان يعتمدون على الشراء المباشر من المحلات والتسوق من المولات والتعامل المباشر مع التجار.</p>
+                            <div class="mt-3 p-4 border-r-4 border-red-500 bg-red-500/5 rounded-l-xl">
+                                <p class="text-red-200"><strong>لذلك كان التحدي الأكبر هو:</strong> تعريف الجمهور بثقافة الطلب عبر الإنترنت وبناء الثقة في الخدمة الجديدة.</p>
+                            </div>
+                        </div>
+
+                        <!-- Section 4 -->
+                        <div>
+                            <h4 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-sm font-black">4</span> الحلول والاستراتيجية للتغلب على التحديات</h4>
+                            <p class="leading-relaxed mb-4">للتغلب على هذا التحدي تم الاعتماد على استراتيجية تجمع بين التسويق الرقمي، والتواجد الفعلي على أرض الواقع، وبناء شراكات محلية.</p>
+                            
+                            <h5 class="text-white font-bold mb-2">التواجد على أرض الواقع:</h5>
+                            <ul class="list-disc list-inside space-y-2 mb-4 marker:text-orange-500 pr-4">
+                                <li>تنظيم فعاليات تعريفية (Events).</li>
+                                <li>وضع لافتات إعلانية في المناطق الحيوية.</li>
+                                <li>التواجد في الشوارع والمناطق التجارية.</li>
+                                <li>التواصل المباشر مع الجمهور لتعزيز المصداقية.</li>
+                            </ul>
+
+                            <h5 class="text-white font-bold mb-2">الشراكات مع التجار المحليين:</h5>
+                            <p class="leading-relaxed">تم عقد شراكات مع محلات وموزعين محليين معروفين. ومن أبرز هذه الشراكات التعاون مع محل خضروات وفواكه معروف داخل المدينة حيث تم وضع لافتات خاصة بالخدمة داخل المحل، والترويج للخدمة لعملائه، مما ساعد على بناء الثقة وزيادة مصداقية الخدمة.</p>
+                        </div>
+
+                        <!-- Section 5 & 6 & 7 & 8 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-sm font-black">5</span> الحملة التشويقية</h4>
+                                <p class="leading-relaxed">قبل الإطلاق، تم تنفيذ حملة تشويقية (Teaser Campaign) لخلق فضول وترقب. تضمنت محتوى تشويقي على السوشيال ميديا، فيديوهات قصيرة، عد تنازلي، وإعلانات في المدينة.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-sm font-black">6</span> الحملات الرئيسية</h4>
+                                <p class="leading-relaxed"><strong>أسرع دليفري:</strong> فيديوهات وإعلانات لإبراز ميزة سرعة التوصيل لتشجيع التجربة الأولى. <br><strong>التوسع:</strong> حملة لاستهداف رأس البر بمساعدة المؤثرين والإعلانات الرقمية.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-sm font-black">7</span> المؤثرين و UGC</h4>
+                                <p class="leading-relaxed">تم الاعتماد على المؤثرين وإنتاج محتوى نابع من المستخدمين (User Generated Content) من خلال مشاركة العملاء لتجاربهم، مما زاد من الثقة والمصداقية.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-sm font-black">8</span> الحملات الموسمية</h4>
+                                <p class="leading-relaxed">تنفيذ حملة لـ "كراتين رمضان" شملت تصوير احترافي، تعاون مع البلوجرز، وعروض قوية، مما ساهم في زيادة الطلب بشكل هائل خلال الموسم.</p>
+                            </div>
+                        </div>
+
+                        <!-- Section 9 & 10 -->
+                        <div>
+                            <h4 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-sm font-black">9</span> القنوات التسويقية</h4>
+                            <p class="leading-relaxed">في السوشيال ميديا (Facebook, Instagram, TikTok)، التسويق الأرضي (لافتات وفعاليات)، بالإضافة للإعلانات الرقمية المدفوعة بميزانية بلغت 100,000 جنيه مصري.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-sm font-black">10</span> استراتيجية الاحتفاظ بالعملاء</h4>
+                            <p class="leading-relaxed mb-3">الاعتماد الأساسي كان على الـ Retention وليس فقط جذب عملاء جدد عبر:</p>
+                            <ul class="list-disc list-inside space-y-2 marker:text-orange-500 pr-4">
+                                <li><strong>جودة الخدمة:</strong> تجربة شراء مريحة تجعل العميل يكرر الطلب.</li>
+                                <li><strong>عروض العملاء المستمرين:</strong> كوبونات خصم، وعروض يمكن مشاركتها مع العائلة.</li>
+                                <li><strong>التسويق عبر العملاء (Word of Mouth):</strong> بدأ العملاء الحاليون بجذب أصدقائهم بفضل العروض وجودة الخدمة.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Conclusion -->
+                        <div class="mt-10 p-6 bg-gradient-to-r from-orange-500/10 to-red-500/10 rounded-2xl border border-orange-500/20">
+                            <h4 class="text-2xl font-bold text-white mb-4">الخلاصة والنتائج المحققة (بعد 3 أشهر)</h4>
+                            <ul class="space-y-3 text-lg font-medium text-slate-200">
+                                <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-400 shrink-0"></i> إدخال ثقافة الطلب عبر الإنترنت في سوق جديد بنجاح.</li>
+                                <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-400 shrink-0"></i> بناء وعي قوي وتطوير هوية بصرية مميزة للعلامة التجارية.</li>
+                                <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-400 shrink-0"></i> تحقيق إجمالي مبيعات تجاوز <strong>3,500,000 جنيه مصري</strong>.</li>
+                                <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-400 shrink-0"></i> تسجيل أكثر من <strong>5000 تحميل</strong> للتطبيق.</li>
+                                <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-6 h-6 text-emerald-400 shrink-0"></i> بناء قاعدة عملاء مستمرة ومستدامة تعتمد على Retention.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Gallery Section for Grocery App -->
+            <div class="mt-12 pt-8 border-t border-white/10">
+                <h4 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                    <i data-lucide="image" class="w-6 h-6 text-orange-400"></i>
+                    المعرض البصري - تطبيق البقالة
+                </h4>
+
+                <!-- Teaser Campaign Gallery -->
+                <div class="mb-10">
+                    <h5 class="text-orange-400 font-semibold mb-4 text-lg border-b border-white/5 pb-2 inline-block">الحملة التشويقية (Teaser Campaign)</h5>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <img src="https://i.postimg.cc/8s8fCzyp/1.png" alt="Teaser 1" class="w-full h-32 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/JnGQDtQN/2.png" alt="Teaser 2" class="w-full h-32 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/63yh2Thv/3.png" alt="Teaser 3" class="w-full h-32 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/0QF0pxtZ/4.png" alt="Teaser 4" class="w-full h-32 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/MHBb54N2/5.png" alt="Teaser 5" class="w-full h-32 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/jqnXRw2K/7.png" alt="Teaser 6" class="w-full h-32 object-cover rounded-lg border border-white/10 gallery-img">
+                    </div>
+                </div>
+
+                <!-- Packaging Gallery -->
+                <div class="mb-10">
+                    <h5 class="text-orange-400 font-semibold mb-4 text-lg border-b border-white/5 pb-2 inline-block">التغليف والمطبوعات (Packaging & Print)</h5>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
+                        <img src="https://i.postimg.cc/bvP0T39y/1.jpg" alt="Packaging 1" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/tTC30JfC/2.jpg" alt="Packaging 2" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/ZR7rJZtR/2-(1).jpg" alt="Packaging 3" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/gJSvGdF2/3.jpg" alt="Packaging 4" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/XJHwn3SX/4.jpg" alt="Packaging 5" class="w-full h-48 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/QCFctPhW/flyer-2.png" alt="Flyer Print" class="w-full h-48 object-contain bg-white/5 rounded-lg border border-white/10 gallery-img p-2">
+                    </div>
+                </div>
+
+                <!-- Social Media Direction Gallery -->
+                <div>
+                    <h5 class="text-orange-400 font-semibold mb-4 text-lg border-b border-white/5 pb-2 inline-block">توجه السوشيال ميديا (Social Media Direction)</h5>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                        <img src="https://i.postimg.cc/xjZK7035/476629967-122126595542608015-9165144493024499389-n.jpg" alt="Social Post 1" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/v8KWjQtS/480818104-122128569068608015-2200607779164350147-n.jpg" alt="Social Post 2" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/J7Fbg156/485722727-122133181496608015-5374890329539802596-n.jpg" alt="Social Post 3" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/mZnQqby5/487202720-122134275026608015-2229688041877200593-n.jpg" alt="Social Post 4" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/zDQnMJFM/490950688-122137951994608015-6848197762001096381-n.jpg" alt="Social Post 5" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/FF6jq9Vw/493241350-122140413986608015-7245581853295415423-n.jpg" alt="Social Post 6" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/2jt4JzxR/502580390-122150236556608015-1644458407747167226-n.jpg" alt="Social Post 7" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/ZYQrgTL4/508493146-122149584458608015-5014193101044074616-n.jpg" alt="Social Post 8" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/xjZK70PV/514276903-122151566822608015-4406920181248366822-n.jpg" alt="Social Post 9" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/HWNQKptH/514280283-122153197970608015-5750510914195648905-n.jpg" alt="Social Post 10" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/fWPxFwvw/515499809-122152706072608015-6790021950761791568-n.jpg" alt="Social Post 11" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/CLfjpWc9/517137875-122153697164608015-1115560180248273481-n.jpg" alt="Social Post 12" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/L6ZzFrxr/524593612-122156280698608015-8507673531329612547-n.jpg" alt="Social Post 13" class="w-full h-40 object-cover rounded-lg border border-white/10 gallery-img">
+                        <img src="https://i.postimg.cc/L6ZzFryR/delivery-copy.png" alt="Social Post 14" class="w-full h-40 object-contain bg-white/5 rounded-lg border border-white/10 gallery-img p-2">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
+        <div class="absolute inset-0 bg-white/[0.01] -z-10 rounded-3xl border border-white/[0.02]"></div>
+        
+        <div class="text-center mb-16">
+            <span class="text-slate-500 font-medium tracking-wider uppercase text-sm mb-2 block">ما أجيده</span>
+            <h2 class="text-3xl md:text-4xl font-bold flex items-center justify-center gap-3 text-white">
+                <i data-lucide="code" class="w-8 h-8 text-slate-400"></i>
+                المهارات التقنية والعملية
+            </h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Marketing Skills -->
+            <div class="glass-card hover-glass p-8 rounded-2xl bg-[#09090b]/50">
+                <h3 class="text-xl font-semibold mb-8 flex items-center gap-3 text-slate-200">
+                    <span class="p-2 rounded-lg bg-blue-500/10 text-blue-400"><i data-lucide="megaphone" class="w-5 h-5"></i></span> التسويق والإدارة
+                </h3>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-blue-500/50 hover:text-blue-300 transition-colors cursor-default">Marketing Strategy</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-blue-500/50 hover:text-blue-300 transition-colors cursor-default">Digital Marketing</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-blue-500/50 hover:text-blue-300 transition-colors cursor-default">Social Media Management</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-blue-500/50 hover:text-blue-300 transition-colors cursor-default">Content Creation</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-blue-500/50 hover:text-blue-300 transition-colors cursor-default">Campaign Management</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-blue-500/50 hover:text-blue-300 transition-colors cursor-default">Market Research</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-blue-500/50 hover:text-blue-300 transition-colors cursor-default">Brand Management</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-blue-500/50 hover:text-blue-300 transition-colors cursor-default">Data Analysis</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-blue-500/50 hover:text-blue-300 transition-colors cursor-default">Team Leadership</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-blue-500/50 hover:text-blue-300 transition-colors cursor-default">SEO & Paid Ads</span>
+                </div>
+            </div>
+
+            <!-- Design Skills -->
+            <div class="glass-card hover-glass p-8 rounded-2xl bg-[#09090b]/50">
+                <h3 class="text-xl font-semibold mb-8 flex items-center gap-3 text-slate-200">
+                    <span class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400"><i data-lucide="palette" class="w-5 h-5"></i></span> التصميم والجرافيك
+                </h3>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-indigo-500/50 hover:text-indigo-300 transition-colors cursor-default">Graphic Design</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-indigo-500/50 hover:text-indigo-300 transition-colors cursor-default">UI/UX Design</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-indigo-500/50 hover:text-indigo-300 transition-colors cursor-default">Logos & Banners</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-indigo-500/50 hover:text-indigo-300 transition-colors cursor-default">Photo Editing</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-indigo-500/50 hover:text-indigo-300 transition-colors cursor-default">Poster Design</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-indigo-500/50 hover:text-indigo-300 transition-colors cursor-default">Art Illustration</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-indigo-500/50 hover:text-indigo-300 transition-colors cursor-default">Brochure Design</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-indigo-500/50 hover:text-indigo-300 transition-colors cursor-default">Adobe Photoshop</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-indigo-500/50 hover:text-indigo-300 transition-colors cursor-default">Adobe InDesign</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-indigo-500/50 hover:text-indigo-300 transition-colors cursor-default">Adobe Premiere Pro</span>
+                </div>
+            </div>
+
+            <!-- Tech Skills -->
+            <div class="glass-card hover-glass p-8 rounded-2xl bg-[#09090b]/50">
+                <h3 class="text-xl font-semibold mb-8 flex items-center gap-3 text-slate-200">
+                    <span class="p-2 rounded-lg bg-purple-500/10 text-purple-400"><i data-lucide="globe" class="w-5 h-5"></i></span> البرمجة والتجارة
+                </h3>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-purple-500/50 hover:text-purple-300 transition-colors cursor-default">HTML</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-purple-500/50 hover:text-purple-300 transition-colors cursor-default">CSS</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-purple-500/50 hover:text-purple-300 transition-colors cursor-default">JavaScript</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-purple-500/50 hover:text-purple-300 transition-colors cursor-default">Python</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-purple-500/50 hover:text-purple-300 transition-colors cursor-default">Django</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-purple-500/50 hover:text-purple-300 transition-colors cursor-default">.NET</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-purple-500/50 hover:text-purple-300 transition-colors cursor-default">VS Code</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-purple-500/50 hover:text-purple-300 transition-colors cursor-default">Shopify</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-purple-500/50 hover:text-purple-300 transition-colors cursor-default">AliExpress Sourcing</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-purple-500/50 hover:text-purple-300 transition-colors cursor-default">Excel</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg border border-white/10 hover:border-purple-500/50 hover:text-purple-300 transition-colors cursor-default">Word</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Personal Skills & Interests -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass-card p-8 rounded-2xl bg-[#09090b]/50 border-none">
+                <h3 class="text-lg font-semibold mb-6 text-slate-200 flex items-center gap-2">
+                    <span class="w-1.5 h-6 rounded-full bg-slate-600 block"></span>
+                    المهارات الشخصية
+                </h3>
+                <ul class="grid grid-cols-2 gap-4 text-sm text-slate-400 font-light">
+                    <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-slate-500"></div> العمل الجاد وضمن فريق</li>
+                    <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-slate-500"></div> إدارة الوقت</li>
+                    <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-slate-500"></div> تقبل الملاحظات ومرن</li>
+                    <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-slate-500"></div> سريع التعلم ومبدع</li>
+                    <li class="flex items-center gap-2 col-span-2"><div class="w-1 h-1 rounded-full bg-slate-500"></div> نشيط ومحفز ذاتياً</li>
+                </ul>
+            </div>
+            <div class="glass-card p-8 rounded-2xl bg-[#09090b]/50 border-none">
+                <h3 class="text-lg font-semibold mb-6 text-slate-200 flex items-center gap-2">
+                    <span class="w-1.5 h-6 rounded-full bg-slate-600 block"></span>
+                    الاهتمامات والأنشطة
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg">Photography</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg">Videography</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg">Theatre Director</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg">Reading</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg">Swimming</span>
+                    <span class="px-3 py-1.5 bg-white/5 text-slate-400 text-xs rounded-lg">Travelling</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Courses -->
+    <section id="education" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-slate-500 font-medium tracking-wider uppercase text-sm mb-2 block">الخلفية الأكاديمية</span>
+            <h2 class="text-3xl md:text-4xl font-bold flex items-center justify-center gap-3 text-white">
+                <i data-lucide="graduation-cap" class="w-8 h-8 text-slate-400"></i>
+                التعليم والدورات التدريبية
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="glass-card hover-glass p-8 rounded-2xl border border-white/5 hover:border-white/20 relative overflow-hidden group bg-[#09090b]/80">
+                <div class="p-3 bg-white/5 rounded-xl inline-block mb-6 border border-white/10 group-hover:bg-white/10 transition-colors">
+                    <i data-lucide="graduation-cap" class="w-6 h-6 text-slate-300"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1">بكالوريوس علوم</h3>
+                <p class="text-slate-400 font-medium mb-4 text-sm">قسم الإحصاء وعلوم الحاسب</p>
+                <p class="text-slate-500 text-sm leading-relaxed font-light">دراسة أكاديمية متعمقة في مجالات علوم الحاسب وتحليل البيانات والإحصاء.</p>
+            </div>
+
+            <div class="glass-card hover-glass p-8 rounded-2xl border border-white/5 hover:border-white/20 relative overflow-hidden group bg-[#09090b]/80">
+                <div class="p-3 bg-white/5 rounded-xl inline-block mb-6 border border-white/10 group-hover:bg-white/10 transition-colors">
+                    <i data-lucide="code" class="w-6 h-6 text-slate-300"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1">ITI Mansoura</h3>
+                <p class="text-slate-400 font-medium mb-4 text-sm">Developing Web Applications</p>
+                <p class="text-slate-500 text-sm leading-relaxed font-light">تدريب مكثف في تطوير تطبيقات الويب باستخدام لغة Python وإطار عمل Django.</p>
+            </div>
+
+            <div class="glass-card hover-glass p-8 rounded-2xl border border-white/5 hover:border-white/20 relative overflow-hidden group bg-[#09090b]/80">
+                <div class="p-3 bg-white/5 rounded-xl inline-block mb-6 border border-white/10 group-hover:bg-white/10 transition-colors">
+                    <i data-lucide="layout" class="w-6 h-6 text-slate-300"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1">ITShare Courses</h3>
+                <p class="text-slate-400 font-medium mb-4 text-sm">Design & Development</p>
+                <ul class="text-slate-500 text-sm list-disc list-inside leading-relaxed space-y-2 font-light">
+                    <li>Graphic Design Course</li>
+                    <li>Developing Web Apps using .NET</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-10">
+        <div class="glass-card hover-glass rounded-3xl p-10 md:p-16 shadow-2xl text-center relative overflow-hidden border border-white/5 bg-[#09090b]/60">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-indigo-500/5 to-transparent -z-10"></div>
+            
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">لنتحدث عن مشروعك القادم!</h2>
+            <p class="text-slate-400 mb-12 max-w-2xl mx-auto text-base leading-relaxed font-light">
+                مستعد دائماً لمناقشة فرص العمل والتعاون في مشاريع جديدة. يمكنك التواصل معي عبر القنوات التالية:
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4">
+                <a href="mailto:IbrahimAhmed5212@gmail.com" class="w-full md:w-auto flex items-center justify-center gap-3 px-6 py-4 rounded-xl glass-card border border-white/10 hover:bg-white/5 transition-all group">
+                    <i data-lucide="mail" class="w-5 h-5 text-slate-400 group-hover:text-white transition-colors"></i>
+                    <span class="font-medium text-slate-200 text-sm tracking-wide">IbrahimAhmed5212@gmail.com</span>
+                </a>
+                
+                <a href="tel:+201127701305" class="w-full md:w-auto flex items-center justify-center gap-3 px-6 py-4 rounded-xl glass-card border border-white/10 hover:bg-white/5 transition-all group">
+                    <i data-lucide="phone" class="w-5 h-5 text-slate-400 group-hover:text-white transition-colors"></i>
+                    <span class="font-medium text-slate-200 text-sm tracking-wider" dir="ltr">+20 112 770 1305</span>
+                </a>
+                
+                <div class="w-full md:w-auto flex items-center justify-center gap-3 px-6 py-4 rounded-xl glass-card border border-white/10">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-slate-400"></i>
+                    <span class="font-medium text-slate-200 text-sm">المنصورة، طلخا - الدقهلية</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 text-center bg-[#050505]">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center">
+            <div class="w-8 h-1 bg-white/20 rounded-full mb-6"></div>
+            <p class="text-slate-500 font-light text-sm">
+                &copy; 2026 إبراهيم أحمد حمادة. جميع الحقوق محفوظة.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/201127701305" target="_blank" rel="noopener noreferrer" 
+       class="fixed bottom-8 right-8 z-[90] p-4 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white shadow-[0_0_20px_rgba(99,102,241,0.4)] hover:shadow-[0_0_30px_rgba(99,102,241,0.7)] hover:scale-110 transition-all duration-300 group flex items-center justify-center"
+       aria-label="تواصل معي على واتساب">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-4 md:p-10 backdrop-blur-md opacity-0 transition-opacity duration-300">
+        <button id="close-lightbox" class="absolute top-6 right-6 text-slate-400 hover:text-white transition-colors z-50 p-2 bg-white/10 rounded-full hover:bg-white/20">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Full size view" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl transform scale-95 transition-transform duration-300">
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // Hero section fade-in animation
+            setTimeout(() => {
+                const heroContent = document.getElementById('hero-content');
+                heroContent.classList.remove('translate-y-10', 'opacity-0');
+                heroContent.classList.add('translate-y-0', 'opacity-100');
+            }, 100);
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Case Study Toggle functionality - Tajadud
+            const toggleTajadudBtn = document.getElementById('toggle-tajadud-study');
+            if (toggleTajadudBtn) {
+                toggleTajadudBtn.addEventListener('click', function() {
+                    const content = document.getElementById('tajadud-study-content');
+                    const chevron = document.getElementById('tajadud-chevron');
+                    
+                    if (content.classList.contains('expanded')) {
+                        content.classList.remove('expanded');
+                        chevron.style.transform = 'rotate(0deg)';
+                    } else {
+                        content.classList.add('expanded');
+                        chevron.style.transform = 'rotate(180deg)';
+                    }
+                });
+            }
+
+            // Case Study Toggle functionality - Grocery App
+            const toggleGroceryBtn = document.getElementById('toggle-grocery-study');
+            if (toggleGroceryBtn) {
+                toggleGroceryBtn.addEventListener('click', function() {
+                    const content = document.getElementById('grocery-study-content');
+                    const chevron = document.getElementById('grocery-chevron');
+                    
+                    if (content.classList.contains('expanded')) {
+                        content.classList.remove('expanded');
+                        chevron.style.transform = 'rotate(0deg)';
+                    } else {
+                        content.classList.add('expanded');
+                        chevron.style.transform = 'rotate(180deg)';
+                    }
+                });
+            }
+
+            // Lightbox functionality
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const closeLightboxBtn = document.getElementById('close-lightbox');
+            const galleryImages = document.querySelectorAll('.gallery-img');
+
+            const openLightbox = (src) => {
+                lightboxImg.src = src;
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex'); // Add flex to ensure it centers the content correctly
+                
+                // Trigger reflow for transition
+                setTimeout(() => {
+                    lightbox.classList.remove('opacity-0');
+                    lightboxImg.classList.remove('scale-95');
+                    lightboxImg.classList.add('scale-100');
+                }, 10);
+            };
+
+            const closeLightbox = () => {
+                lightbox.classList.add('opacity-0');
+                lightboxImg.classList.remove('scale-100');
+                lightboxImg.classList.add('scale-95');
+                
+                setTimeout(() => {
+                    lightbox.classList.remove('flex'); // Remove flex so 'hidden' works properly
+                    lightbox.classList.add('hidden');
+                    lightboxImg.src = '';
+                }, 300); // Matches transition duration
+            };
+
+            galleryImages.forEach(img => {
+                img.addEventListener('click', () => {
+                    openLightbox(img.src);
+                });
+            });
+
+            closeLightboxBtn.addEventListener('click', closeLightbox);
+            
+            // Close lightbox when clicking outside the image
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            // Close lightbox on Escape key press
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
